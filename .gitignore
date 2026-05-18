@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+._*
+
+# Editor / swap
+*.swp
+*.swo
+*~
+
+# Local IDE state
+.idea/
+.vscode/
+
+# Local test / debug artifacts
+.tmp/
+nvim.log
+
+# Neovim local runtime leftovers
+Session.vim
