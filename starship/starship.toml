@@ -1,18 +1,30 @@
 add_newline = false
 
-format = "$directory$git_branch$git_status$cmd_duration$character"
+format = """
+$directory\
+$git_branch\
+$git_status\
+$character\
+"""
 
 [character]
-success_symbol = "[>](bold green) "
-error_symbol = "[>](bold red) "
+success_symbol = "[❯](bold #7AA2F7) "
+error_symbol = "[❯](bold #F7768E) "
+vimcmd_symbol = "[❮](bold #BB9AF7) "
 
 [directory]
+style = "bold #7AA2F7"
+format = "[$path]($style) "
 truncation_length = 3
 truncate_to_repo = true
+truncation_symbol = "…/"
+repo_root_style = "bold #7DCFFF"
 
-[cmd_duration]
-min_time = 800
-format = "[$duration](dimmed yellow) "
+[git_branch]
+symbol = " "
+style = "bold #BB9AF7"
+format = "[$symbol$branch]($style) "
 
 [git_status]
-format = "[$all_status$ahead_behind](bold yellow) "
+style = "bold #E0AF68"
+format = "[$all_status$ahead_behind]($style) "
