@@ -19,14 +19,6 @@ if [ -d "/opt/homebrew/bin" ]; then
   zsh_path_prepend "/opt/homebrew/bin"
 fi
 
-export NVM_DIR="$HOME/.nvm"
-if [ -s "$NVM_DIR/nvm.sh" ]; then
-  . "$NVM_DIR/nvm.sh" --no-use
-  if [ -f "$NVM_DIR/alias/default" ]; then
-    nvm use --silent default >/dev/null 2>&1
-  fi
-fi
-
 if [[ ! -o interactive ]]; then
   unset -f zsh_path_prepend
   return 0
