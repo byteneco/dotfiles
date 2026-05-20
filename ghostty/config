@@ -1,5 +1,5 @@
-theme = "iTerm2 Solarized Light"
 font-size = 14
+theme = Solarized Light
 window-padding-x = 10
 window-padding-y = 10
 macos-titlebar-style = tabs

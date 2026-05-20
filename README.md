@@ -10,7 +10,7 @@ Examples:
 - `nvim/` maps to `~/.config/nvim`
 - `ghostty/` maps to `~/.config/ghostty`
 - `starship/starship.toml` maps to `~/.config/starship.toml`
-- `zsh/.zshrc` maps to `~/.zshrc`
+- `zsh/shared.zsh` is sourced by local `~/.zshrc`
 
 ## Prerequisites
 
@@ -47,7 +47,7 @@ brew bundle --file "$HOME/dotfiles/Brewfile"
 
 ## Modules
 
-- `zsh`: shell config
+- `zsh`: shell config injected into local zsh entrypoints
 - `nvim`: Neovim config
 - `tmux`: tmux config
 - `starship`: prompt config

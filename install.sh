@@ -6,6 +6,8 @@ KNOWN_MODULES=(zsh nvim tmux starship ghostty)
 INSTALL_BREW=1
 FORCE_MODE=0
 BACKUP_DIR=""
+ZSH_BLOCK_START="# >>> dotfiles zsh >>>"
+ZSH_BLOCK_END="# <<< dotfiles zsh <<<"
 
 log() {
   echo "==> $*"
@@ -99,9 +101,7 @@ module_links() {
 
   case "$module" in
     zsh)
-      echo "$DOTFILES_DIR/zsh/.zshrc|$HOME/.zshrc"
-      echo "$DOTFILES_DIR/zsh/.zprofile|$HOME/.zprofile"
-      echo "$DOTFILES_DIR/zsh/.aliases|$HOME/.aliases"
+      return
       ;;
     nvim)
       echo "$DOTFILES_DIR/nvim|$HOME/.config/nvim"
@@ -116,6 +116,64 @@ module_links() {
       echo "$DOTFILES_DIR/ghostty|$HOME/.config/ghostty"
       ;;
   esac
+}
+
+zsh_source_block() {
+  cat <<EOF
+$ZSH_BLOCK_START
+[ -f "$DOTFILES_DIR/zsh/shared.zsh" ] && source "$DOTFILES_DIR/zsh/shared.zsh"
+$ZSH_BLOCK_END
+EOF
+}
+
+strip_managed_block() {
+  local target="$1"
+  local tmp_file="$2"
+
+  awk -v start="$ZSH_BLOCK_START" -v end="$ZSH_BLOCK_END" '
+    $0 == start { skip = 1; next }
+    $0 == end { skip = 0; next }
+    !skip { print }
+  ' "$target" > "$tmp_file"
+}
+
+install_zsh_entrypoint() {
+  local target="$1"
+  local tmp_file
+
+  if [ -L "$target" ]; then
+    if [ "$FORCE_MODE" -ne 1 ]; then
+      warn "Target is a symlink, rerun with --force to replace it: $target"
+      return 1
+    fi
+
+    ensure_backup_dir
+    log "Backing up $target"
+    backup_target "$target"
+  fi
+
+  if [ -f "$target" ]; then
+    tmp_file="$(mktemp)"
+    strip_managed_block "$target" "$tmp_file"
+    mv "$tmp_file" "$target"
+  else
+    : > "$target"
+  fi
+
+  {
+    if [ -s "$target" ]; then
+      printf '\n'
+    fi
+    zsh_source_block
+    printf '\n'
+  } >> "$target"
+
+  log "Updated $target"
+}
+
+install_zsh_module() {
+  mkdir -p "$HOME"
+  install_zsh_entrypoint "$HOME/.zshrc"
 }
 
 backup_conflicts_for_module() {
@@ -244,7 +302,11 @@ for module in "${MODULES[@]}"; do
   fi
 
   log "Linking $module"
-  link_module "$module"
+  if [ "$module" = "zsh" ]; then
+    install_zsh_module
+  else
+    link_module "$module"
+  fi
 done
 
 log "Done"
