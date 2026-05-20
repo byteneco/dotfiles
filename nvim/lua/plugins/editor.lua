@@ -5,6 +5,57 @@ return {
     opts = {},
   },
   {
+    "stevearc/oil.nvim",
+    lazy = false,
+    dependencies = {
+      { "nvim-mini/mini.icons", opts = {} },
+    },
+    opts = {
+      default_file_explorer = true,
+      columns = {
+        "icon",
+        "permissions",
+        "size",
+        "mtime",
+      },
+      win_options = {
+        signcolumn = "yes:2",
+      },
+      delete_to_trash = true,
+      skip_confirm_for_simple_edits = true,
+      view_options = {
+        show_hidden = true,
+        natural_order = "fast",
+      },
+      float = {
+        padding = 2,
+        border = "rounded",
+      },
+      preview_win = {
+        update_on_cursor_moved = true,
+      },
+    },
+  },
+  {
+    "refractalize/oil-git-status.nvim",
+    dependencies = {
+      "stevearc/oil.nvim",
+    },
+    config = function()
+      require("oil-git-status").setup({
+        show_ignored = false,
+        symbols = {
+          index = {
+            ["!"] = " ",
+          },
+          working_tree = {
+            ["!"] = " ",
+          },
+        },
+      })
+    end,
+  },
+  {
     "nvim-treesitter/nvim-treesitter",
     lazy = false,
     build = ":TSUpdate",
