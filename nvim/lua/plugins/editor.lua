@@ -23,6 +23,7 @@ return {
       },
       delete_to_trash = true,
       skip_confirm_for_simple_edits = true,
+      watch_for_changes = true,
       view_options = {
         show_hidden = true,
         natural_order = "fast",
@@ -39,10 +40,9 @@ return {
       require("oil").setup(opts)
 
       local group = vim.api.nvim_create_augroup("dotfiles_oil_refresh", { clear = true })
-      local refresh = require("oil.actions").refresh
       local oil_git_status = require("oil-git-status")
 
-      local function refresh_oil_buffer(buf)
+      local function refresh_oil_git_status(buf)
         if not vim.api.nvim_buf_is_valid(buf) then
           return
         end
@@ -52,15 +52,16 @@ return {
         end
 
         vim.api.nvim_buf_call(buf, function()
-          refresh.callback({ force = true })
           oil_git_status.refresh_buffer(buf)
         end)
       end
 
-      vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter" }, {
+      vim.api.nvim_create_autocmd("FocusGained", {
         group = group,
-        callback = function(args)
-          refresh_oil_buffer(args.buf)
+        callback = function()
+          for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+            refresh_oil_git_status(buf)
+          end
         end,
       })
     end,
