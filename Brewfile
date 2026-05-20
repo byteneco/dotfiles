@@ -1,6 +1,5 @@
 # Core CLI tools
 brew "git"
-brew "stow"
 brew "fd"
 brew "eza"
 brew "fzf"
