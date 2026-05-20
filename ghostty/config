@@ -1,5 +1,5 @@
 font-size = 14
-theme = Solarized Light
+theme = Catppuccin Mocha
 window-padding-x = 10
 window-padding-y = 10
 macos-titlebar-style = tabs
