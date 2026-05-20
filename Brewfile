@@ -1,5 +1,4 @@
 # Core CLI tools
-brew "git"
 brew "fd"
 brew "eza"
 brew "fzf"
@@ -9,7 +8,6 @@ brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 
 # Development
-brew "go"
 brew "neovim"
 brew "tree-sitter-cli"
 brew "tmux"
