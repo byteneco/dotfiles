@@ -1,7 +1,10 @@
+tap "laishulu/homebrew"
+
 # Core CLI tools
 brew "fd"
 brew "eza"
 brew "fzf"
+brew "laishulu/homebrew/macism"
 brew "ripgrep"
 brew "zoxide"
 brew "zsh-autosuggestions"
