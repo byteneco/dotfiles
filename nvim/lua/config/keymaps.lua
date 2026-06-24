@@ -6,6 +6,7 @@ map("n", "<leader>h", "<cmd>nohlsearch<cr>", { desc = "Clear search highlight" }
 map("n", "-", "<cmd>Oil<cr>", { desc = "Open parent directory" })
 map("n", "<leader>o", "<cmd>Oil --float<cr>", { desc = "Open Oil" })
 map("n", "<leader>ff", "<cmd>Telescope find_files<cr>", { desc = "Find files" })
+map("n", "<leader>fd", "<cmd>Telescope git_status<cr>", { desc = "Find git status files" })
 map("n", "<leader>fg", function()
   require("telescope").extensions.live_grep_args.live_grep_args()
 end, { desc = "Live grep" })
