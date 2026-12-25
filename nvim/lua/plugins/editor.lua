@@ -99,6 +99,7 @@ return {
         lua = true,
         vim = true,
         query = true,
+        markdown = true,
       }
 
       ts.setup({})
