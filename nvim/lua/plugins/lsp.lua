@@ -1,8 +1,44 @@
+-- Go 製ツールは `go` が必要なので、Go ファイルを開いたときに go があれば遅延インストールする
+local go_tools = { "gopls", "goimports", "gofumpt", "gomodifytags", "impl", "delve" }
+
+local go_tools_requested = false
+local function install_go_tools()
+  if go_tools_requested then
+    return
+  end
+  go_tools_requested = true
+
+  if vim.fn.executable("go") ~= 1 then
+    vim.notify("go が見つからないため Go ツールのインストールをスキップしました", vim.log.levels.WARN)
+    return
+  end
+
+  local registry = require("mason-registry")
+  registry.refresh(function()
+    for _, name in ipairs(go_tools) do
+      local ok, pkg = pcall(registry.get_package, name)
+      if ok and not pkg:is_installed() and not pkg:is_installing() then
+        vim.notify("[mason] installing " .. name)
+        pkg:install()
+      end
+    end
+  end)
+end
+
 return {
   {
     "mason-org/mason.nvim",
     config = function()
       require("mason").setup()
+
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = { "go", "gomod", "gowork", "gotmpl" },
+        callback = install_go_tools,
+      })
+      vim.api.nvim_create_user_command("MasonInstallGoTools", function()
+        go_tools_requested = false
+        install_go_tools()
+      end, { desc = "Install Go tools via mason" })
     end,
   },
   {
@@ -12,7 +48,7 @@ return {
       "neovim/nvim-lspconfig",
     },
     opts = {
-      ensure_installed = { "gopls", "lua_ls" },
+      ensure_installed = { "lua_ls" },
     },
   },
   {
@@ -23,13 +59,7 @@ return {
     },
     opts = {
       ensure_installed = {
-        "gopls",
         "lua_ls",
-        "goimports",
-        "gofumpt",
-        "gomodifytags",
-        "impl",
-        "delve",
       },
       run_on_start = true,
       start_delay = 3000,
@@ -97,6 +127,11 @@ return {
           },
         },
       }
+
+      -- gopls も go も無い環境では起動しない
+      if vim.fn.executable("gopls") ~= 1 and vim.fn.executable("go") ~= 1 then
+        servers.gopls = nil
+      end
 
       if vim.lsp.config and vim.lsp.enable then
         for server, config in pairs(servers) do
